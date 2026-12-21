@@ -50,8 +50,32 @@ class _ProductScreenState extends State<ProductScreen> {
           if (state is ApiError) {
             return Center(child: Text(state.message));
           }
+          if (state is PostLoading) {
+            return Center(child: CircularProgressIndicator());
+          }
+
+          if (state is PostSuccess) {
+            final product = state.product;
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text("Product added Successfully"),
+                  Text("Id: ${product.id}"),
+                  Text("Title: ${product.title}"),
+                  Text("Price: ${product.price}"),
+                ],
+              ),
+            );
+          }
           return Center(child: Text("No Products"));
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.read<ApiBloc>().add(AddProduct());
+        },
+        child: Icon(Icons.add),
       ),
     );
   }

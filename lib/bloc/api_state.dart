@@ -13,3 +13,9 @@ class ApiError extends ApiState{
   final String message;
   ApiError(this.message);
 }
+class PostLoading extends ApiState{}
+
+class PostSuccess extends ApiState{
+  final ProductModel product;
+  PostSuccess(this.product);
+}

@@ -9,7 +9,7 @@ class ApiService {
     return data.map((json) => ProductModel.fromJson(json)).toList();
   }
 
-  Future<ProductModel> addUser() async {
+  Future<ProductModel> addProduct() async {
     final response = await dio.post(
       "/products",
       data: {

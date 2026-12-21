@@ -16,5 +16,15 @@ class ApiBloc extends Bloc<ApiEvent, ApiState> {
         emit(ApiError(e.toString()));
       }
     });
+    on<AddProduct>((event, emit) async {
+      emit(PostLoading());
+
+      try {
+        final product = await apiService.addProduct();
+        emit(PostSuccess(product));
+      } catch (e) {
+        emit(ApiError(e.toString()));
+      }
+    });
   }
 }
